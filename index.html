@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,6 +17,7 @@
   --muted:#aaa69a;
   --gold:#f8c83e;
   --gold2:#ffe58a;
+  --live:#34d399;
   --border:rgba(248,200,62,.22);
   --shadow:rgba(248,200,62,.13);
 }
@@ -29,6 +29,7 @@ body.light{
   --muted:#68645a;
   --gold:#b98500;
   --gold2:#e2ad25;
+  --live:#059669;
   --border:rgba(185,133,0,.27);
   --shadow:rgba(185,133,0,.12);
 }
@@ -157,7 +158,7 @@ h1 span,.gold{color:var(--gold)}
   margin-bottom:22px;
 }
 .search:focus{border-color:var(--gold);box-shadow:0 0 18px var(--shadow)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
 .filter{
   padding:11px 22px;border-radius:50px;
   border:1px solid var(--border);background:var(--surface);
@@ -168,6 +169,30 @@ h1 span,.gold{color:var(--gold)}
   color:#171000;background:var(--gold);border-color:var(--gold);
   box-shadow:0 0 18px var(--shadow);
 }
+
+/* SECTION HEADERS (Available & Coming Soon) */
+.group-block{margin-bottom:52px}
+.group-block:last-of-type{margin-bottom:0}
+.group-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:16px;margin-bottom:24px;
+  border-bottom:1px solid var(--border);
+}
+.group-title{
+  display:flex;align-items:center;gap:12px;
+  font-size:22px;font-weight:800;letter-spacing:-.5px;
+}
+.group-title:before{
+  content:"";width:4px;height:24px;border-radius:4px;
+  background:var(--gold);box-shadow:0 0 12px var(--shadow);
+}
+.group-badge{
+  padding:8px 15px;border-radius:50px;
+  font-size:11px;font-weight:800;letter-spacing:1.3px;
+  color:var(--gold);background:var(--surface);
+  border:1px solid var(--border);
+}
+
 .platform-grid{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;
 }
@@ -189,23 +214,56 @@ h1 span,.gold{color:var(--gold)}
   box-shadow:0 12px 35px var(--shadow);
 }
 .platform:hover:before{opacity:1}
-.platform-logo{
+
+.logo-box{
   width:66px;height:66px;border-radius:18px;
-  object-fit:contain;padding:7px;
   background:var(--surface);border:1px solid var(--border);
   margin-bottom:14px;position:relative;z-index:1;
+  display:grid;place-items:center;overflow:hidden;
 }
+.logo-box img{
+  width:100%;height:100%;object-fit:contain;padding:7px;
+}
+.logo-box .fallback{
+  color:var(--gold);font-size:20px;font-weight:900;
+}
+
 .platform-name{font-size:15px;font-weight:800;position:relative;z-index:1}
+
+/* BLINKING LIVE STATUS */
 .platform-status{
-  font-size:10px;letter-spacing:1.5px;font-weight:900;
-  margin-top:12px;color:var(--gold);position:relative;z-index:1;
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;letter-spacing:1.5px;font-weight:900;
+  margin-top:12px;color:var(--live);position:relative;z-index:1;
 }
-.platform.soon{opacity:.82}
-.platform.soon .platform-status{color:var(--muted)}
-.platform.soon .platform-logo{
+.live-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--live);
+  box-shadow:0 0 8px var(--live);
+  animation:livePulse 1.4s ease-in-out infinite;
+}
+@keyframes livePulse{
+  0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 8px var(--live)}
+  50%{opacity:.28;transform:scale(.78);box-shadow:0 0 2px var(--live)}
+}
+
+/* COMING SOON CARD & LOCK */
+.platform.soon{opacity:.88;cursor:pointer}
+.platform.soon:hover{transform:translateY(-3px)}
+.platform.soon .platform-status{color:var(--gold)}
+.soon-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);
+}
+.lock-badge{
+  position:absolute;top:13px;right:13px;
+  width:30px;height:30px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--border);
   display:grid;place-items:center;color:var(--gold);
-  font-size:22px;font-weight:900;
+  z-index:2;
 }
+.lock-badge svg{width:14px;height:14px}
+
 .no-results{display:none;text-align:center;color:var(--muted);padding:40px}
 footer{
   border-top:1px solid var(--border);padding:30px 6%;
@@ -259,10 +317,13 @@ footer strong{color:var(--gold)}
   h1{font-size:53px}
   .hero-copy p{font-size:15px}
   .directory{padding:65px 6%}
+  .group-title{font-size:18px}
+  .group-badge{font-size:10px;padding:6px 11px}
   .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .platform{min-height:165px;padding:20px 8px}
-  .platform-logo{width:59px;height:59px}
+  .logo-box{width:59px;height:59px}
   .platform-name{font-size:13px}
+  .lock-badge{top:10px;right:10px;width:26px;height:26px}
   .section-title{font-size:35px}
   footer{flex-direction:column}
 }
@@ -338,94 +399,201 @@ footer strong{color:var(--gold)}
     <button class="filter" data-filter="soon">COMING SOON</button>
   </div>
 
-  <div class="platform-grid" id="platformGrid">
-
-    <a class="platform" data-status="live" data-name="pi pro" href="https://pi-pro.space-z.ai/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="pi.png" alt="Pi Pro">
-      <div class="platform-name">Pi Pro</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="allen" href="https://streamhope.cc.cd/Allen/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="al.png" alt="Allen">
-      <div class="platform-name">Allen</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="unacademy" href="https://streamhope.cc.cd/unacademy/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="un.png" alt="Unacademy">
-      <div class="platform-name">Unacademy</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="next toppers nexttopper" href="https://streamhope.cc.cd/nexttopper/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="nt.png" alt="Next Toppers">
-      <div class="platform-name">Next Toppers</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="s f sf" href="https://streamhope.cc.cd/sf/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="sf.png" alt="S and F">
-      <div class="platform-name">S&amp;F</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="sachin academy" href="http://sachinacademy.netlify.app/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="sachin.png" alt="Sachin Academy">
-      <div class="platform-name">Sachin Academy</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="careerwill" href="https://streamhope.cc.cd/careerwill/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="cw.png" alt="CareerWill">
-      <div class="platform-name">CareerWill</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="vidyagram" href="https://streamhope.cc.cd/vidyagram/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="vg.png" alt="Vidyagram">
-      <div class="platform-name">Vidyagram</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="selection way sw" href="https://streamhope.cc.cd/sw/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="sw.png" alt="Selection Way">
-      <div class="platform-name">Selection Way</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="vibrant academy vibrant" href="https://streamhope.cc.cd/Vibrant/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="vb.png" alt="Vibrant Academy">
-      <div class="platform-name">Vibrant Academy</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="pinnacle" href="https://streamhope.cc.cd/pinnacle/" target="_blank" rel="noopener">
-      <div class="platform-logo">P</div>
-      <div class="platform-name">Pinnacle</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="master sahab mastersahab" href="https://streamhope.cc.cd/mastersahab/" target="_blank" rel="noopener">
-      <div class="platform-logo">MS</div>
-      <div class="platform-name">Master Sahab</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="exampur" href="https://streamhope.cc.cd/exampur/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="exam.png" alt="Exampur">
-      <div class="platform-name">Exampur</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <a class="platform" data-status="live" data-name="futurekul" href="https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/" target="_blank" rel="noopener">
-      <img class="platform-logo" src="fk.png" alt="Futurekul">
-      <div class="platform-name">Futurekul</div><div class="platform-status">LIVE ↗</div>
-    </a>
-
-    <div class="platform soon" data-status="soon" data-name="rwa">
-      <div class="platform-logo">RWA</div>
-      <div class="platform-name">RWA</div><div class="platform-status">COMING SOON</div>
+  <!-- AVAILABLE PLATFORMS SECTION -->
+  <div class="group-block" id="liveSection">
+    <div class="group-header">
+      <h3 class="group-title">Available Platforms</h3>
+      <span class="group-badge"><span id="liveCount">14</span> AVAILABLE</span>
     </div>
 
-    <div class="platform soon" data-status="soon" data-name="physics wallah pw">
-      <div class="platform-logo">PW</div>
-      <div class="platform-name">Physics Wallah</div><div class="platform-status">COMING SOON</div>
-    </div>
+    <div class="platform-grid" id="liveGrid">
 
-    <div class="platform soon" data-status="soon" data-name="mission jeet">
-      <img class="platform-logo" src="mj.png" alt="Mission Jeet">
-      <div class="platform-name">Mission Jeet</div><div class="platform-status">COMING SOON</div>
-    </div>
+      <a class="platform" data-status="live" data-name="pi pro" href="https://pi-pro.space-z.ai/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="pi.png" alt="Pi Pro" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">PI</span>
+        </div>
+        <div class="platform-name">Pi Pro</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
 
+      <a class="platform" data-status="live" data-name="allen" href="https://streamhope.cc.cd/Allen/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="al.png" alt="Allen" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">AL</span>
+        </div>
+        <div class="platform-name">Allen</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="unacademy" href="https://streamhope.cc.cd/unacademy/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="un.png" alt="Unacademy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">UN</span>
+        </div>
+        <div class="platform-name">Unacademy</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="next toppers nexttopper" href="https://streamhope.cc.cd/nexttopper/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="nt.png" alt="Next Toppers" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">NT</span>
+        </div>
+        <div class="platform-name">Next Toppers</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="s f sf" href="https://streamhope.cc.cd/sf/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="sf.png" alt="S and F" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">S&amp;F</span>
+        </div>
+        <div class="platform-name">S&amp;F</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="sachin academy" href="http://sachinacademy.netlify.app/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="sachin.png" alt="Sachin Academy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">SA</span>
+        </div>
+        <div class="platform-name">Sachin Academy</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="careerwill" href="https://streamhope.cc.cd/careerwill/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="cw.png" alt="CareerWill" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">CW</span>
+        </div>
+        <div class="platform-name">CareerWill</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="vidyagram" href="https://streamhope.cc.cd/vidyagram/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="vg.png" alt="Vidyagram" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">VG</span>
+        </div>
+        <div class="platform-name">Vidyagram</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="selection way sw" href="https://streamhope.cc.cd/sw/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="sw.png" alt="Selection Way" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">SW</span>
+        </div>
+        <div class="platform-name">Selection Way</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="vibrant academy vibrant" href="https://streamhope.cc.cd/Vibrant/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="vb.png" alt="Vibrant Academy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">VA</span>
+        </div>
+        <div class="platform-name">Vibrant Academy</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="pinnacle" href="https://streamhope.cc.cd/pinnacle/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="pc.png" alt="Pinnacle" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">P</span>
+        </div>
+        <div class="platform-name">Pinnacle</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="master sahab mastersahab" href="https://streamhope.cc.cd/mastersahab/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="ms.png" alt="Master Sahab" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">MS</span>
+        </div>
+        <div class="platform-name">Master Sahab</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="exampur" href="https://streamhope.cc.cd/exampur/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="exam.png" alt="Exampur" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">EX</span>
+        </div>
+        <div class="platform-name">Exampur</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+      <a class="platform" data-status="live" data-name="futurekul" href="https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/" target="_blank" rel="noopener">
+        <div class="logo-box">
+          <img src="fk.png" alt="Futurekul" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">FK</span>
+        </div>
+        <div class="platform-name">Futurekul</div>
+        <div class="platform-status"><span class="live-dot"></span> LIVE</div>
+      </a>
+
+    </div>
   </div>
+
+  <!-- COMING SOON SECTION -->
+  <div class="group-block" id="soonSection">
+    <div class="group-header">
+      <h3 class="group-title">Coming Soon</h3>
+      <span class="group-badge"><span id="soonCount">3</span> UPCOMING</span>
+    </div>
+
+    <div class="platform-grid" id="soonGrid">
+
+      <div class="platform soon" data-status="soon" data-name="rwa rojgar with ankit">
+        <span class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <div class="logo-box">
+          <img src="rwa.png" alt="RWA" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">RWA</span>
+        </div>
+        <div class="platform-name">RWA</div>
+        <div class="platform-status"><span class="soon-dot"></span> COMING SOON</div>
+      </div>
+
+      <div class="platform soon" data-status="soon" data-name="physics wallah pw">
+        <span class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <div class="logo-box">
+          <img src="pw.png" alt="Physics Wallah" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">PW</span>
+        </div>
+        <div class="platform-name">Physics Wallah</div>
+        <div class="platform-status"><span class="soon-dot"></span> COMING SOON</div>
+      </div>
+
+      <div class="platform soon" data-status="soon" data-name="mission jeet">
+        <span class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <div class="logo-box">
+          <img src="mj.png" alt="Mission Jeet" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback" style="display:none">MJ</span>
+        </div>
+        <div class="platform-name">Mission Jeet</div>
+        <div class="platform-status"><span class="soon-dot"></span> COMING SOON</div>
+      </div>
+
+    </div>
+  </div>
+
   <div class="no-results" id="noResults">No platforms found. Try another search.</div>
 </section>
 </main>
@@ -476,13 +644,19 @@ closePopup.addEventListener("click",()=>{
 const searchInput = document.getElementById("searchInput");
 const filterButtons = document.querySelectorAll(".filter");
 const cards = document.querySelectorAll(".platform");
+const liveSection = document.getElementById("liveSection");
+const soonSection = document.getElementById("soonSection");
+const liveCountEl = document.getElementById("liveCount");
+const soonCountEl = document.getElementById("soonCount");
 const noResults = document.getElementById("noResults");
 const platformCount = document.getElementById("platformCount");
 let activeFilter = "all";
 
 function filterPlatforms(){
   const query = searchInput.value.toLowerCase().trim();
-  let visible = 0;
+  let visibleLive = 0;
+  let visibleSoon = 0;
+
   cards.forEach(card=>{
     const name = (card.dataset.name || "").toLowerCase();
     const status = card.dataset.status;
@@ -490,10 +664,20 @@ function filterPlatforms(){
     const matchesFilter = activeFilter === "all" || status === activeFilter;
     const show = matchesSearch && matchesFilter;
     card.style.display = show ? "flex" : "none";
-    if(show) visible++;
+    if(show){
+      if(status === "live") visibleLive++;
+      if(status === "soon") visibleSoon++;
+    }
   });
-  noResults.style.display = visible ? "none" : "block";
-  platformCount.textContent = visible + " PLATFORMS";
+
+  liveSection.style.display = visibleLive ? "block" : "none";
+  soonSection.style.display = visibleSoon ? "block" : "none";
+  liveCountEl.textContent = visibleLive;
+  soonCountEl.textContent = visibleSoon;
+
+  const totalVisible = visibleLive + visibleSoon;
+  noResults.style.display = totalVisible ? "none" : "block";
+  platformCount.textContent = totalVisible + " PLATFORMS";
 }
 searchInput.addEventListener("input",filterPlatforms);
 filterButtons.forEach(button=>{
@@ -502,6 +686,14 @@ filterButtons.forEach(button=>{
     button.classList.add("active");
     activeFilter = button.dataset.filter;
     filterPlatforms();
+  });
+});
+
+/* Coming Soon click alert */
+document.querySelectorAll(".platform.soon").forEach(card=>{
+  card.addEventListener("click",()=>{
+    const name = card.querySelector(".platform-name").textContent;
+    alert(name + " is coming soon!");
   });
 });
 
