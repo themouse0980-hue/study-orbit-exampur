@@ -6,306 +6,331 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>NEXTHOPE | Your Future, Your Hope</title>
-<meta name="description" content="Discover trusted learning platforms and study resources with NEXTHOPE.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta name="description" content="NEXTHOPE - Choose your learning platform and take your next step.">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
 :root{
   --bg:#080808;
-  --surface:#11100d;
-  --card:#15130e;
-  --text:#fff;
-  --muted:#aaa69b;
+  --surface:#11110e;
+  --card:#14130f;
+  --text:#fffdf7;
+  --muted:#aaa69a;
   --gold:#f8c83e;
-  --gold2:#ffe18a;
+  --gold2:#ffe58a;
   --border:rgba(248,200,62,.22);
-  --shadow:rgba(248,200,62,.12);
+  --shadow:rgba(248,200,62,.13);
 }
 body.light{
-  --bg:#f7f5ee;
-  --surface:#fffdf7;
-  --card:#fff;
-  --text:#17140b;
-  --muted:#69665e;
-  --gold:#b98200;
-  --gold2:#e6b72c;
-  --border:rgba(160,110,0,.25);
-  --shadow:rgba(160,110,0,.10);
+  --bg:#fffdf6;
+  --surface:#fff9e9;
+  --card:#ffffff;
+  --text:#17150e;
+  --muted:#68645a;
+  --gold:#b98500;
+  --gold2:#e2ad25;
+  --border:rgba(185,133,0,.27);
+  --shadow:rgba(185,133,0,.12);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
+  font-family:Inter,Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  transition:background .3s,color .3s;
   overflow-x:hidden;
+  transition:.3s;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+   radial-gradient(circle at 85% 22%,rgba(248,200,62,.09),transparent 30%),
+   radial-gradient(circle at 10% 75%,rgba(248,200,62,.045),transparent 28%);
 }
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
-.navbar{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:15px 5%;
-  background:var(--bg);
+header{
+  height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
   border-bottom:1px solid var(--border);
-  backdrop-filter:blur(16px);
+  background:var(--bg);
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter:blur(15px);
 }
 .brand{display:flex;align-items:center;gap:13px;font-size:25px;font-weight:900;letter-spacing:-1px}
-.brand img{
-  width:64px;height:64px;border-radius:50%;
-  border:1.5px solid var(--gold);
-  object-fit:cover;
-  background:var(--surface);
-}
 .brand span span{color:var(--gold)}
-.nav-actions{display:flex;align-items:center;gap:12px}
+.brand img{
+  width:63px;height:63px;object-fit:cover;
+  border:1px solid var(--gold);border-radius:50%;
+}
+.header-actions{display:flex;align-items:center;gap:12px}
 .theme-btn{
-  width:45px;height:45px;border-radius:50%;
+  width:43px;height:43px;border-radius:50%;
   border:1px solid var(--border);
-  background:var(--card);color:var(--gold);
-  font-size:20px;
+  background:var(--card);color:var(--gold);font-size:20px;
 }
 .telegram-btn,.primary-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:15px 24px;border-radius:50px;
-  background:linear-gradient(135deg,var(--gold2),var(--gold));
-  color:#171000;font-weight:800;border:0;
-  box-shadow:0 5px 25px var(--shadow);
+  background:linear-gradient(120deg,var(--gold2),var(--gold));
+  color:#171000;padding:15px 24px;border-radius:50px;
+  font-weight:800;border:0;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 0 25px var(--shadow);
   transition:.25s;
 }
-.telegram-btn:hover,.primary-btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px var(--shadow)}
+.telegram-btn:hover,.primary-btn:hover{transform:translateY(-3px);box-shadow:0 0 35px var(--shadow)}
+.secondary-btn{
+  padding:14px 23px;border-radius:50px;
+  border:1px solid var(--border);color:var(--text);
+  font-weight:700;background:transparent;
+}
 .hero{
-  min-height:650px;padding:90px 5%;
-  display:grid;grid-template-columns:1.2fr .8fr;
-  align-items:center;gap:35px;
-  background:
-    radial-gradient(ellipse at 85% 50%,var(--shadow),transparent 55%),
-    var(--bg);
+  min-height:650px;
+  padding:75px 6%;
+  display:grid;
+  grid-template-columns: .85fr 1.15fr;
+  align-items:center;
+  gap:55px;
   border-bottom:1px solid var(--border);
 }
-.eyebrow{
-  display:inline-flex;align-items:center;gap:12px;
-  padding:13px 20px;border:1px solid var(--border);
-  border-radius:50px;background:var(--surface);
-  color:var(--gold);font-size:13px;font-weight:800;
-  letter-spacing:2px;margin-bottom:35px;
-  box-shadow:0 0 20px var(--shadow);
-}
-.dot{width:12px;height:12px;background:var(--gold);border-radius:50%;box-shadow:0 0 14px var(--gold)}
-.hero h1{
-  font-size:clamp(48px,7vw,82px);
-  line-height:1.04;letter-spacing:-4px;
-  font-weight:900;margin-bottom:30px;
-}
-.hero h1 span{color:var(--gold)}
-.hero p{
-  color:var(--muted);font-size:18px;
-  line-height:1.9;max-width:680px;margin-bottom:30px;
-}
-.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
-.secondary-btn{
-  padding:15px 24px;border:1px solid var(--border);
-  border-radius:50px;color:var(--text);font-weight:700;
-  background:transparent;transition:.25s;
-}
-.secondary-btn:hover{border-color:var(--gold);color:var(--gold)}
-.hero-art{display:flex;align-items:center;justify-content:center;position:relative;min-height:390px}
+.hero-art{display:flex;align-items:center;justify-content:center;position:relative}
 .orbit{
-  width:min(300px,70vw);aspect-ratio:1;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  border:2px solid var(--gold);
-  box-shadow:0 0 0 12px rgba(248,200,62,.04),0 0 0 28px rgba(248,200,62,.035),0 0 55px var(--shadow);
+  width:min(340px,75vw);aspect-ratio:1;
+  border:1px solid rgba(248,200,62,.23);
+  border-radius:50%;display:grid;place-items:center;
   position:relative;
+  box-shadow:0 0 45px var(--shadow),inset 0 0 35px var(--shadow);
+  animation:float 5s ease-in-out infinite;
 }
 .orbit:before,.orbit:after{
-  content:"";position:absolute;border:1px solid var(--border);
-  border-radius:50%;inset:-25px;
+  content:"";position:absolute;border:1px solid rgba(248,200,62,.25);
+  border-radius:50%;
 }
-.orbit:after{inset:-48px;opacity:.6}
-.orbit img{width:100%;height:100%;object-fit:cover;border-radius:50%;padding:5px}
-.hero-caption{
-  position:absolute;bottom:15px;color:var(--gold);
-  font-size:12px;letter-spacing:3px;font-weight:800;
+.orbit:before{inset:22px}
+.orbit:after{inset:-22px;opacity:.55}
+.emblem{
+  width:72%;height:72%;border-radius:50%;
+  background:radial-gradient(circle,var(--surface),var(--bg));
+  border:2px solid var(--gold);
+  display:grid;place-items:center;
+  box-shadow:0 0 35px var(--shadow);
 }
-.directory{padding:85px 5%;max-width:1500px;margin:auto}
-.section-tag{
-  color:var(--gold);font-size:14px;font-weight:900;
-  letter-spacing:5px;margin-bottom:25px;
+.emblem svg{width:75%;height:75%;filter:drop-shadow(0 0 8px rgba(248,200,62,.4))}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero-copy{max-width:720px}
+.tag{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border);border-radius:50px;
+  padding:12px 18px;color:var(--gold);
+  background:var(--surface);font-size:12px;
+  font-weight:800;letter-spacing:2px;margin-bottom:32px;
 }
-.directory h2{
-  font-size:clamp(32px,5vw,55px);
-  letter-spacing:-2px;margin-bottom:22px;
+.tag i{width:10px;height:10px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px var(--gold)}
+h1{font-size:clamp(48px,6.5vw,82px);line-height:1.04;letter-spacing:-4px;font-weight:900}
+h1 span,.gold{color:var(--gold)}
+.hero-copy p{
+  margin:27px 0 32px;color:var(--muted);
+  font-size:17px;line-height:1.9;max-width:650px;
 }
-.directory h2 span{color:var(--gold)}
-.section-desc{color:var(--muted);font-size:17px;line-height:1.8;margin-bottom:25px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.directory{padding:85px 6% 100px;max-width:1500px;margin:auto}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:4px;margin-bottom:25px}
+.section-title{font-size:clamp(34px,5vw,54px);font-weight:900;letter-spacing:-2px}
+.section-desc{color:var(--muted);line-height:1.8;margin:20px 0 26px;font-size:16px}
 .count{
-  display:inline-block;padding:13px 22px;
-  border:1px solid var(--border);border-radius:40px;
-  color:var(--gold);font-weight:800;margin-bottom:30px;
+  display:inline-block;border:1px solid var(--border);
+  border-radius:50px;padding:13px 22px;color:var(--gold);
+  font-weight:800;font-size:14px;margin-bottom:28px;
 }
-.search-wrap{margin-bottom:20px}
-.search-wrap input{
-  width:100%;padding:20px 23px;border-radius:18px;
+.search{
+  width:100%;padding:19px 22px;border-radius:17px;
   border:1px solid var(--border);background:var(--surface);
   color:var(--text);font-size:16px;outline:none;
-  transition:.25s;
+  margin-bottom:22px;
 }
-.search-wrap input:focus{border-color:var(--gold);box-shadow:0 0 20px var(--shadow)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 30px}
+.search:focus{border-color:var(--gold);box-shadow:0 0 18px var(--shadow)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
 .filter{
+  padding:11px 22px;border-radius:50px;
   border:1px solid var(--border);background:var(--surface);
-  color:var(--muted);padding:11px 20px;border-radius:30px;
-  font-size:13px;font-weight:800;transition:.2s;
+  color:var(--muted);font-weight:800;font-size:13px;
+  transition:.2s;
 }
 .filter.active,.filter:hover{
-  background:var(--gold);color:#171000;border-color:var(--gold);
+  color:#171000;background:var(--gold);border-color:var(--gold);
+  box-shadow:0 0 18px var(--shadow);
 }
 .platform-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;
 }
 .platform{
   min-height:190px;padding:25px 15px;
   border:1px solid var(--border);border-radius:22px;
   background:linear-gradient(145deg,var(--card),var(--surface));
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;position:relative;overflow:hidden;
-  transition:transform .25s,border-color .25s,box-shadow .25s;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;
+  position:relative;overflow:hidden;transition:.25s;
+}
+.platform:before{
+  content:"";position:absolute;width:120px;height:120px;
+  background:var(--shadow);filter:blur(45px);opacity:0;
+  transition:.25s;
 }
 .platform:hover{
   transform:translateY(-6px);border-color:var(--gold);
-  box-shadow:0 10px 35px var(--shadow);
+  box-shadow:0 12px 35px var(--shadow);
 }
-.platform img{
-  width:65px;height:65px;object-fit:contain;
-  border-radius:15px;margin-bottom:13px;
-  background:#fff;padding:5px;
+.platform:hover:before{opacity:1}
+.platform-logo{
+  width:66px;height:66px;border-radius:18px;
+  object-fit:contain;padding:7px;
+  background:var(--surface);border:1px solid var(--border);
+  margin-bottom:14px;position:relative;z-index:1;
 }
-.platform .fallback{
-  width:65px;height:65px;border-radius:17px;
-  border:1px solid var(--border);background:var(--surface);
-  color:var(--gold);font-size:20px;font-weight:900;
-  display:flex;align-items:center;justify-content:center;margin-bottom:13px;
+.platform-name{font-size:15px;font-weight:800;position:relative;z-index:1}
+.platform-status{
+  font-size:10px;letter-spacing:1.5px;font-weight:900;
+  margin-top:12px;color:var(--gold);position:relative;z-index:1;
 }
-.platform h3{font-size:15px;font-weight:800;margin-bottom:10px}
-.status{
-  font-size:10px;font-weight:900;letter-spacing:1.5px;
-  color:var(--gold);
+.platform.soon{opacity:.82}
+.platform.soon .platform-status{color:var(--muted)}
+.platform.soon .platform-logo{
+  display:grid;place-items:center;color:var(--gold);
+  font-size:22px;font-weight:900;
 }
-.status.soon{color:var(--muted)}
-.platform.soon{opacity:.85}
-.empty{display:none;text-align:center;color:var(--muted);padding:45px}
-.footer{
-  text-align:center;padding:35px 15px;
-  border-top:1px solid var(--border);
-  color:var(--muted);font-size:13px;line-height:2;
+.no-results{display:none;text-align:center;color:var(--muted);padding:40px}
+footer{
+  border-top:1px solid var(--border);padding:30px 6%;
+  display:flex;justify-content:space-between;gap:15px;
+  flex-wrap:wrap;color:var(--muted);font-size:13px;
 }
-.footer strong{color:var(--gold)}
-/* Telegram welcome popup */
+footer strong{color:var(--gold)}
+/* Welcome popup */
+.popup-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.82);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;z-index:200;backdrop-filter:blur(10px);
+}
 .popup{
-  position:fixed;inset:0;z-index:200;
-  display:flex;align-items:center;justify-content:center;
-  padding:20px;background:rgba(0,0,0,.82);
-  backdrop-filter:blur(10px);
+  max-width:440px;width:100%;padding:38px 28px;
+  border:1px solid var(--gold);border-radius:27px;
+  background:var(--surface);text-align:center;
+  box-shadow:0 0 65px rgba(248,200,62,.18);
+  animation:pop .35s ease;
 }
-.popup-box{
-  width:100%;max-width:420px;padding:35px 25px;
-  text-align:center;border-radius:27px;
-  border:1px solid var(--gold);
-  background:var(--surface);
-  box-shadow:0 0 55px rgba(248,200,62,.2);
-  animation:pop .4s ease;
-}
-@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
 .popup-icon{
-  width:75px;height:75px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--gold);color:#171000;font-size:35px;
-  margin:0 auto 20px;
+  width:75px;height:75px;margin:0 auto 20px;
+  display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(130deg,var(--gold2),var(--gold));
+  color:#171000;font-size:32px;
 }
-.popup-box h2{font-size:27px;margin-bottom:12px}
-.popup-box h2 span{color:var(--gold)}
-.popup-box p{color:var(--muted);line-height:1.7;margin-bottom:25px}
-.popup-box .telegram-btn{width:100%;margin-bottom:12px}
-.continue-btn{
-  width:100%;padding:13px;border:1px solid var(--border);
-  border-radius:40px;background:transparent;color:var(--text);
-  font-weight:700;
+.popup h2{font-size:27px;margin-bottom:12px}
+.popup h2 span{color:var(--gold)}
+.popup p{color:var(--muted);line-height:1.7;margin-bottom:24px}
+.popup .telegram-btn{width:100%;margin-bottom:12px}
+.close-popup{
+  background:transparent;border:0;color:var(--muted);
+  padding:12px;font-weight:700;
 }
 @media(max-width:900px){
-  .platform-grid{grid-template-columns:repeat(3,1fr)}
-  .hero{grid-template-columns:1fr .7fr;padding-top:70px}
+  .hero{grid-template-columns:1fr 1fr;gap:25px;padding:65px 5%}
+  .platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  h1{letter-spacing:-2.5px}
 }
-@media(max-width:650px){
-  .navbar{padding:12px 4%}
+@media(max-width:600px){
+  header{height:78px;padding:0 4%}
   .brand{font-size:20px;gap:9px}
-  .brand img{width:52px;height:52px}
-  .telegram-btn{padding:13px 17px;font-size:13px}
-  .hero{display:flex;flex-direction:column;align-items:stretch;padding:65px 8% 75px;gap:30px}
-  .hero h1{font-size:53px;letter-spacing:-3px}
-  .hero p{font-size:15px;line-height:1.8}
-  .hero-art{min-height:300px}
-  .orbit{width:220px}
-  .hero-caption{bottom:0}
+  .brand img{width:49px;height:49px}
+  .telegram-btn{padding:12px 15px;font-size:13px}
+  .hero{grid-template-columns:1fr;padding:65px 8% 70px;gap:45px}
+  .hero-art{grid-row:1}
+  .orbit{width:230px}
+  .hero-copy{grid-row:2}
+  .tag{font-size:10px;letter-spacing:1.3px}
+  h1{font-size:53px}
+  .hero-copy p{font-size:15px}
   .directory{padding:65px 6%}
-  .directory h2{font-size:35px}
-  .section-desc{font-size:15px}
   .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .platform{min-height:165px;padding:20px 8px}
-  .platform img,.platform .fallback{width:57px;height:57px}
-  .platform h3{font-size:13px}
-}
-@media(max-width:370px){
-  .brand{font-size:17px}
-  .brand img{width:45px;height:45px}
-  .hero h1{font-size:45px}
+  .platform-logo{width:59px;height:59px}
+  .platform-name{font-size:13px}
+  .section-title{font-size:35px}
+  footer{flex-direction:column}
 }
 </style>
 </head>
-
 <body>
 
-<header class="navbar">
+<header>
   <a class="brand" href="#">
     <img src="IMG_20261212_000232_003.jpg" alt="NEXTHOPE Logo">
     <span>NEXT<span>HOPE</span></span>
   </a>
-  <div class="nav-actions">
-    <button class="theme-btn" id="themeToggle" aria-label="Change theme">☀</button>
-    <a class="telegram-btn" href="https://t.me/+AxA8h2L1hTs5NTA1" target="_blank">➤ Telegram</a>
+  <div class="header-actions">
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀</button>
+    <a class="telegram-btn" href="https://t.me/+AxA8h2L1hTs5NTA1" target="_blank" rel="noopener">➤ Telegram</a>
   </div>
 </header>
 
 <main>
 <section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow"><span class="dot"></span> INDIA'S LEARNING DESTINATION</div>
-    <h1>Your Future.<br><span>Your Hope.</span></h1>
-    <p>A smarter place to discover your learning destinations. Explore trusted study platforms, find the resources you need and take your next step with NEXTHOPE.</p>
-    <div class="hero-buttons">
-      <a href="#platforms" class="primary-btn">✦ Choose Platform ↗</a>
-      <a href="https://t.me/+AxA8h2L1hTs5NTA1" target="_blank" class="secondary-btn">Join Telegram</a>
+  <!-- Golden study emblem on the LEFT -->
+  <div class="hero-art">
+    <div class="orbit">
+      <div class="emblem">
+        <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#F8C83E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Open book -->
+            <path d="M120 166C91 145 56 143 32 154V73C62 61 94 69 120 91V166Z"/>
+            <path d="M120 166C149 145 184 143 208 154V73C178 61 146 69 120 91V166Z"/>
+            <path d="M120 91V166"/>
+            <path d="M48 91C70 86 91 93 104 104"/>
+            <path d="M48 116C70 111 91 118 104 129"/>
+            <path d="M192 91C170 86 149 93 136 104"/>
+            <path d="M192 116C170 111 149 118 136 129"/>
+            <!-- Graduation cap -->
+            <path d="M120 30L48 57L120 84L192 57L120 30Z"/>
+            <path d="M77 69V91C102 111 138 111 163 91V69"/>
+            <path d="M192 57V91"/>
+          </g>
+          <!-- Star -->
+          <path d="M188 119L195 137L214 144L195 151L188 170L181 151L162 144L181 137L188 119Z" fill="#F8C83E"/>
+          <!-- Orbit -->
+          <ellipse cx="120" cy="120" rx="106" ry="48" stroke="#F8C83E" stroke-width="2" opacity=".55" transform="rotate(-25 120 120)"/>
+          <circle cx="24" cy="78" r="5" fill="#FFE58A"/>
+          <circle cx="215" cy="165" r="4" fill="#FFE58A"/>
+        </svg>
+      </div>
     </div>
   </div>
 
-  <div class="hero-art">
-    <div class="orbit">
-      <img src="galaxy.png" alt="NEXTHOPE Learning Galaxy">
+  <div class="hero-copy">
+    <div class="tag"><i></i> INDIA'S LEARNING DESTINATION</div>
+    <h1>Your Future.<br><span>Your Hope.</span></h1>
+    <p>A smarter place to discover your learning destinations. Explore trusted study platforms, find the resources you need and take your next step with NEXTHOPE.</p>
+    <div class="hero-buttons">
+      <a class="primary-btn" href="#platforms">✦ Choose Platform ↗</a>
+      <a class="secondary-btn" href="https://t.me/+AxA8h2L1hTs5NTA1" target="_blank" rel="noopener">Join Telegram</a>
     </div>
-    <div class="hero-caption">DREAM • LEARN • ACHIEVE</div>
   </div>
 </section>
 
 <section class="directory" id="platforms">
-  <div class="section-tag">THE NEXTHOPE DIRECTORY</div>
-  <h2>Find Your <span>Learning Platform.</span></h2>
+  <div class="eyebrow">THE NEXTHOPE DIRECTORY</div>
+  <h2 class="section-title">Choose Your <span class="gold">Learning Platform.</span></h2>
   <p class="section-desc">All your learning destinations, brought together in one clean space. Choose a platform to continue your learning journey.</p>
   <div class="count" id="platformCount">17 PLATFORMS</div>
 
-  <div class="search-wrap">
-    <input type="search" id="searchInput" placeholder="⌕  Search your platform..." autocomplete="off">
-  </div>
+  <input class="search" id="searchInput" type="search" placeholder="⌕  Search your platform..." aria-label="Search platforms">
 
   <div class="filters">
     <button class="filter active" data-filter="all">ALL</button>
@@ -315,158 +340,177 @@ button{font-family:inherit;cursor:pointer}
 
   <div class="platform-grid" id="platformGrid">
 
-    <a class="platform" data-status="live" data-name="pi pro" href="https://pi-pro.space-z.ai/" target="_blank">
-      <img src="pi.png" alt="Pi Pro"><h3>Pi Pro</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="pi pro" href="https://pi-pro.space-z.ai/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="pi.png" alt="Pi Pro">
+      <div class="platform-name">Pi Pro</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <div class="platform soon" data-status="soon" data-name="physics wallah pw">
-      <img src="pw.png" alt="Physics Wallah"><h3>Physics Wallah</h3><span class="status soon">COMING SOON</span>
-    </div>
-
-    <a class="platform" data-status="live" data-name="allen" href="https://streamhope.cc.cd/Allen/" target="_blank">
-      <img src="al.png" alt="Allen"><h3>Allen</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="allen" href="https://streamhope.cc.cd/Allen/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="al.png" alt="Allen">
+      <div class="platform-name">Allen</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="unacademy" href="https://streamhope.cc.cd/unacademy/" target="_blank">
-      <img src="un.png" alt="Unacademy"><h3>Unacademy</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="unacademy" href="https://streamhope.cc.cd/unacademy/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="un.png" alt="Unacademy">
+      <div class="platform-name">Unacademy</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="next toppers" href="https://streamhope.cc.cd/nexttopper/" target="_blank">
-      <img src="nt.png" alt="Next Toppers"><h3>Next Toppers</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="next toppers nexttopper" href="https://streamhope.cc.cd/nexttopper/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="nt.png" alt="Next Toppers">
+      <div class="platform-name">Next Toppers</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="s f sf" href="https://streamhope.cc.cd/sf/" target="_blank">
-      <img src="sf.png" alt="S and F"><h3>S &amp; F</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="s f sf" href="https://streamhope.cc.cd/sf/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="sf.png" alt="S and F">
+      <div class="platform-name">S&amp;F</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="sachin academy" href="http://sachinacademy.netlify.app/" target="_blank">
-      <img src="sachin.png" alt="Sachin Academy"><h3>Sachin Academy</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="sachin academy" href="http://sachinacademy.netlify.app/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="sachin.png" alt="Sachin Academy">
+      <div class="platform-name">Sachin Academy</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="careerwill" href="https://streamhope.cc.cd/careerwill/" target="_blank">
-      <img src="cw.png" alt="CareerWill"><h3>CareerWill</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="careerwill" href="https://streamhope.cc.cd/careerwill/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="cw.png" alt="CareerWill">
+      <div class="platform-name">CareerWill</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="vidyagram" href="https://streamhope.cc.cd/vidyagram/" target="_blank">
-      <img src="vg.png" alt="Vidyagram"><h3>Vidyagram</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="vidyagram" href="https://streamhope.cc.cd/vidyagram/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="vg.png" alt="Vidyagram">
+      <div class="platform-name">Vidyagram</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="selection way sw" href="https://streamhope.cc.cd/sw/" target="_blank">
-      <img src="sw.png" alt="Selection Way"><h3>Selection Way</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="selection way sw" href="https://streamhope.cc.cd/sw/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="sw.png" alt="Selection Way">
+      <div class="platform-name">Selection Way</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="vibrant academy" href="https://streamhope.cc.cd/Vibrant/" target="_blank">
-      <img src="vb.png" alt="Vibrant Academy"><h3>Vibrant Academy</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="vibrant academy vibrant" href="https://streamhope.cc.cd/Vibrant/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="vb.png" alt="Vibrant Academy">
+      <div class="platform-name">Vibrant Academy</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="pinnacle" href="https://streamhope.cc.cd/pinnacle/" target="_blank">
-      <div class="fallback">P</div><h3>Pinnacle</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="pinnacle" href="https://streamhope.cc.cd/pinnacle/" target="_blank" rel="noopener">
+      <div class="platform-logo">P</div>
+      <div class="platform-name">Pinnacle</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="master sahab" href="https://streamhope.cc.cd/mastersahab/" target="_blank">
-      <div class="fallback">MS</div><h3>Master Sahab</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="master sahab mastersahab" href="https://streamhope.cc.cd/mastersahab/" target="_blank" rel="noopener">
+      <div class="platform-logo">MS</div>
+      <div class="platform-name">Master Sahab</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="exampur" href="https://streamhope.cc.cd/exampur/" target="_blank">
-      <img src="exam.png" alt="Exampur"><h3>Exampur</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="exampur" href="https://streamhope.cc.cd/exampur/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="exam.png" alt="Exampur">
+      <div class="platform-name">Exampur</div><div class="platform-status">LIVE ↗</div>
     </a>
 
-    <a class="platform" data-status="live" data-name="futurekul" href="https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/" target="_blank">
-      <img src="fk.png" alt="Futurekul"><h3>Futurekul</h3><span class="status">EXPLORE ↗</span>
+    <a class="platform" data-status="live" data-name="futurekul" href="https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/" target="_blank" rel="noopener">
+      <img class="platform-logo" src="fk.png" alt="Futurekul">
+      <div class="platform-name">Futurekul</div><div class="platform-status">LIVE ↗</div>
     </a>
 
     <div class="platform soon" data-status="soon" data-name="rwa">
-      <div class="fallback">RWA</div><h3>RWA</h3><span class="status soon">COMING SOON</span>
+      <div class="platform-logo">RWA</div>
+      <div class="platform-name">RWA</div><div class="platform-status">COMING SOON</div>
+    </div>
+
+    <div class="platform soon" data-status="soon" data-name="physics wallah pw">
+      <div class="platform-logo">PW</div>
+      <div class="platform-name">Physics Wallah</div><div class="platform-status">COMING SOON</div>
     </div>
 
     <div class="platform soon" data-status="soon" data-name="mission jeet">
-      <img src="mj.png" alt="Mission Jeet"><h3>Mission Jeet</h3><span class="status soon">COMING SOON</span>
+      <img class="platform-logo" src="mj.png" alt="Mission Jeet">
+      <div class="platform-name">Mission Jeet</div><div class="platform-status">COMING SOON</div>
     </div>
 
   </div>
-  <div class="empty" id="emptyMessage">No platform found. Try another search.</div>
+  <div class="no-results" id="noResults">No platforms found. Try another search.</div>
 </section>
 </main>
 
-<footer class="footer">
-  <strong>NEXTHOPE</strong> — Your Future, Your Hope.<br>
-  DREAM • LEARN • ACHIEVE
+<footer>
+  <div>© 2026 <strong>NEXTHOPE</strong>. All rights reserved.</div>
+  <div>Dream • Learn • Achieve</div>
 </footer>
 
-<!-- Welcome Telegram Popup -->
-<div class="popup" id="welcomePopup">
-  <div class="popup-box">
+<!-- Telegram welcome popup -->
+<div class="popup-overlay" id="welcomePopup">
+  <div class="popup">
     <div class="popup-icon">➤</div>
-    <h2>Welcome to <span>NEXTHOPE!</span></h2>
-    <p>Join our Telegram community and stay connected with learning updates, announcements and new platform launches.</p>
-    <a class="telegram-btn" href="https://t.me/+AxA8h2L1hTs5NTA1" target="_blank">➤ JOIN TELEGRAM</a>
-    <button class="continue-btn" id="continueBtn">Continue to Website</button>
+    <h2>Welcome to <span>NEXTHOPE</span></h2>
+    <p>Join our Telegram community to stay connected and get updates about learning platforms.</p>
+    <a class="telegram-btn" href="https://t.me/+AxA8h2L1hTs5NTA1" target="_blank" rel="noopener">➤ Join Telegram</a>
+    <button class="close-popup" id="closePopup">Continue to Website</button>
   </div>
 </div>
 
 <script>
+/* Theme switch */
 const themeToggle = document.getElementById("themeToggle");
-
-themeToggle.addEventListener("click", () => {
+const savedTheme = localStorage.getItem("nexthope-theme");
+if(savedTheme === "light"){
+  document.body.classList.add("light");
+  themeToggle.textContent = "☾";
+}
+themeToggle.addEventListener("click",()=>{
   document.body.classList.toggle("light");
   const isLight = document.body.classList.contains("light");
   themeToggle.textContent = isLight ? "☾" : "☀";
-  document.querySelector('meta[name="theme-color"]').content = isLight ? "#f7f5ee" : "#080808";
+  localStorage.setItem("nexthope-theme",isLight ? "light" : "dark");
 });
 
+/* Welcome popup */
 const popup = document.getElementById("welcomePopup");
-document.getElementById("continueBtn").addEventListener("click", () => {
+const closePopup = document.getElementById("closePopup");
+if(sessionStorage.getItem("nexthope-popup-closed") === "yes"){
   popup.style.display = "none";
+}
+closePopup.addEventListener("click",()=>{
+  popup.style.display = "none";
+  sessionStorage.setItem("nexthope-popup-closed","yes");
 });
 
+/* Search and filters */
 const searchInput = document.getElementById("searchInput");
-const filters = document.querySelectorAll(".filter");
+const filterButtons = document.querySelectorAll(".filter");
 const cards = document.querySelectorAll(".platform");
-const emptyMessage = document.getElementById("emptyMessage");
-const count = document.getElementById("platformCount");
-
+const noResults = document.getElementById("noResults");
+const platformCount = document.getElementById("platformCount");
 let activeFilter = "all";
 
 function filterPlatforms(){
   const query = searchInput.value.toLowerCase().trim();
   let visible = 0;
-
-  cards.forEach(card => {
+  cards.forEach(card=>{
     const name = (card.dataset.name || "").toLowerCase();
     const status = card.dataset.status;
     const matchesSearch = name.includes(query);
     const matchesFilter = activeFilter === "all" || status === activeFilter;
     const show = matchesSearch && matchesFilter;
-
     card.style.display = show ? "flex" : "none";
     if(show) visible++;
   });
-
-  emptyMessage.style.display = visible === 0 ? "block" : "none";
-  count.textContent = visible + (visible === 1 ? " PLATFORM" : " PLATFORMS");
+  noResults.style.display = visible ? "none" : "block";
+  platformCount.textContent = visible + " PLATFORMS";
 }
-
-searchInput.addEventListener("input", filterPlatforms);
-
-filters.forEach(button => {
-  button.addEventListener("click", () => {
-    filters.forEach(item => item.classList.remove("active"));
+searchInput.addEventListener("input",filterPlatforms);
+filterButtons.forEach(button=>{
+  button.addEventListener("click",()=>{
+    filterButtons.forEach(b=>b.classList.remove("active"));
     button.classList.add("active");
     activeFilter = button.dataset.filter;
     filterPlatforms();
   });
 });
 
-// If an image is missing, show a neat text logo instead of a broken image.
-document.querySelectorAll(".platform img").forEach(img => {
-  img.addEventListener("error", () => {
-    const fallback = document.createElement("div");
-    fallback.className = "fallback";
-    fallback.textContent = (img.alt || "N").split(" ").map(word => word[0]).join("").slice(0,3).toUpperCase();
-    img.replaceWith(fallback);
+/* Smooth choose-platform button */
+document.querySelectorAll('a[href="#platforms"]').forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("platforms").scrollIntoView({behavior:"smooth"});
   });
 });
 </script>
-
 </body>
 </html>
