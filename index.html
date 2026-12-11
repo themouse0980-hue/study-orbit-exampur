@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#060c1f">
-<title>STUDY ORBIT 🐼 • Exampur Batches</title>
+<title>STUDY ORBIT</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -30,23 +30,23 @@ body{
  opacity:.8;
 }
 
-/* TOP HEADER WITH RIGHT PANDA */
+/* TOP HEADER: LEFT STUDY ORBIT, RIGHT 🐼 */
 .top-header{
  position:fixed;top:0;left:0;right:0;z-index:50;
- height:62px;padding:0 18px;
+ height:64px;padding:0 18px;
  display:flex;align-items:center;justify-content:space-between;
- background:rgba(7,12,26,.92);
+ background:rgba(8,12,24,.95);
  backdrop-filter:blur(12px);
- border-bottom:1px solid rgba(148,163,184,.16);
+ border-bottom:1px solid rgba(148,163,184,.14);
 }
 .brand-title{
- font-size:19px;font-weight:900;letter-spacing:1.2px;
+ font-size:20px;font-weight:900;letter-spacing:1.1px;
  text-transform:uppercase;color:#ffffff;
 }
 .right-panda{
- width:40px;height:40px;border-radius:50%;
+ width:42px;height:42px;border-radius:50%;
  display:grid;place-items:center;font-size:22px;
- background:rgba(255,255,255,.06);
+ background:rgba(255,255,255,.05);
  border:1.5px solid rgba(245,196,92,.55);
  box-shadow:0 0 16px rgba(245,196,92,.22);
  cursor:pointer;
@@ -56,7 +56,7 @@ body{
 #splashGate{
  position:fixed;inset:0;z-index:100;
  display:flex;align-items:center;justify-content:center;
- padding:76px 24px 24px;text-align:center;
+ padding:78px 24px 24px;text-align:center;
  transition:opacity .35s ease,visibility .35s ease;
 }
 #splashGate.hide{opacity:0;visibility:hidden;pointer-events:none}
@@ -225,7 +225,7 @@ body{
 
 <div class="net-bg"></div>
 
-<!-- TOP BAR WITH RIGHT PANDA -->
+<!-- TOP BAR: STUDY ORBIT LEFT, 🐼 RIGHT -->
 <header class="top-header">
  <div class="brand-title">STUDY ORBIT</div>
  <button class="right-panda" type="button" onclick="openWhatsAppPopup()" title="Join WhatsApp Channel">🐼</button>
@@ -284,7 +284,6 @@ body{
 
 <script>
 const TARGET_URL = "https://streamhope.cc.cd/exampur/";
-const WHATSAPP_URL = "https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w";
 
 function openWhatsAppPopup() {
  document.getElementById("waBackdrop").classList.add("show");
