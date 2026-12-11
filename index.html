@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -449,6 +448,104 @@ a{
   margin-top:15px;
 }
 
+/* COMING SOON SECTION */
+
+.coming-soon-section{
+  margin-top:55px;
+  padding-top:38px;
+  border-top:1px solid rgba(248,201,67,.12);
+}
+
+.coming-soon-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:16px;
+  margin-bottom:24px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.coming-soon-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:-.4px;
+}
+
+.coming-soon-title::before{
+  content:"";
+  width:3.5px;
+  height:22px;
+  background:var(--gold);
+  border-radius:4px;
+  box-shadow:0 0 10px rgba(248,201,67,.4);
+}
+
+.upcoming-badge{
+  color:var(--gold);
+  background:rgba(248,201,67,.08);
+  border:1px solid rgba(248,201,67,.28);
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.2px;
+}
+
+.platform.coming-soon-card{
+  background:linear-gradient(145deg,#13120e,#0c0c0a);
+  border:1px solid rgba(248,201,67,.1);
+  cursor:pointer;
+}
+
+.platform.coming-soon-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(248,201,67,.35);
+}
+
+.lock-badge{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  background:rgba(248,201,67,.07);
+  border:1px solid rgba(248,201,67,.22);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  z-index:2;
+}
+
+.lock-badge svg{
+  width:13px;
+  height:13px;
+}
+
+.coming-soon-status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:var(--gold);
+  font-size:9.5px;
+  letter-spacing:1.5px;
+  font-weight:600;
+  position:relative;
+  z-index:1;
+}
+
+.coming-soon-status::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--gold);
+}
+
 /* FOOTER */
 
 footer{
@@ -669,6 +766,22 @@ footer p{
   .platform h3{font-size:11px}
 
   .platform .explore{font-size:8px}
+
+  .coming-soon-title{font-size:18px}
+
+  .upcoming-badge{
+    font-size:9px;
+    padding:6px 11px;
+  }
+
+  .lock-badge{
+    top:9px;
+    right:9px;
+    width:24px;
+    height:24px;
+  }
+
+  .coming-soon-status{font-size:8px}
 }
 
 @media(max-width:360px){
@@ -773,7 +886,7 @@ footer p{
   </p>
 
   <div class="platform-count">
-    <span id="platformCount">16</span> PLATFORMS
+    <span id="platformCount">13</span> PLATFORMS
   </div>
 
   <div class="search-box">
@@ -786,10 +899,13 @@ footer p{
     >
   </div>
 
+  <!-- ACTIVE PLATFORMS -->
   <div class="platform-grid" id="platformGrid">
 
     <!-- PI PRO -->
-    <a class="platform" href="#" data-name="pi pro">
+    <a class="platform active-platform" href="https://pi-pro.space-z.ai/"
+       target="_blank" rel="noopener noreferrer"
+       data-name="pi pro">
       <div class="platform-logo">
         <span class="initial">pi</span>
       </div>
@@ -797,19 +913,8 @@ footer p{
       <span class="explore">EXPLORE ↗</span>
     </a>
 
-    <!-- PHYSICS WALLAH -->
-    <a class="platform" href="#" data-name="physics wallah pw">
-      <div class="platform-logo">
-        <img src="pw.png" alt="Physics Wallah"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-        <span class="initial" style="display:none">PW</span>
-      </div>
-      <h3>Physics Wallah</h3>
-      <span class="explore">EXPLORE ↗</span>
-    </a>
-
     <!-- ALLEN -->
-    <a class="platform" href="https://streamhope.cc.cd/Allen/"
+    <a class="platform active-platform" href="https://streamhope.cc.cd/Allen/"
        target="_blank" rel="noopener noreferrer"
        data-name="allen">
       <div class="platform-logo">
@@ -822,7 +927,7 @@ footer p{
     </a>
 
     <!-- UNACADEMY -->
-    <a class="platform" href="https://streamhope.cc.cd/unacademy/"
+    <a class="platform active-platform" href="https://streamhope.cc.cd/unacademy/"
        target="_blank" rel="noopener noreferrer"
        data-name="unacademy">
       <div class="platform-logo">
@@ -835,7 +940,7 @@ footer p{
     </a>
 
     <!-- NEXT TOPPERS -->
-    <a class="platform" href="https://streamhope.cc.cd/nexttopper/"
+    <a class="platform active-platform" href="https://streamhope.cc.cd/nexttopper/"
        target="_blank" rel="noopener noreferrer"
        data-name="next toppers nexttopper">
       <div class="platform-logo">
@@ -848,18 +953,20 @@ footer p{
     </a>
 
     <!-- S&F -->
-    <a class="platform" href="https://streamhope.cc.cd/sf/"
+    <a class="platform active-platform" href="https://streamhope.cc.cd/sf/"
        target="_blank" rel="noopener noreferrer"
        data-name="s&f s and f">
       <div class="platform-logo">
-        <span class="initial">S&F</span>
+        <span class="initial">S&amp;F</span>
       </div>
       <h3>S &amp; F</h3>
       <span class="explore">EXPLORE ↗</span>
     </a>
 
     <!-- SACHIN ACADEMY -->
-    <a class="platform" href="#" data-name="sachin academy sachin">
+    <a class="platform active-platform" href="http://sachinacademy.netlify.app/"
+       target="_blank" rel="noopener noreferrer"
+       data-name="sachin academy sachin">
       <div class="platform-logo">
         <img src="sachin.png" alt="Sachin Academy"
         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
@@ -870,7 +977,7 @@ footer p{
     </a>
 
     <!-- CAREERWILL -->
-    <a class="platform" href="https://streamhope.cc.cd/careerwill/"
+    <a class="platform active-platform" href="https://streamhope.cc.cd/careerwill/"
        target="_blank" rel="noopener noreferrer"
        data-name="careerwill">
       <div class="platform-logo">
@@ -883,7 +990,7 @@ footer p{
     </a>
 
     <!-- VIDYAGRAM -->
-    <a class="platform" href="https://streamhope.cc.cd/vidyagram/"
+    <a class="platform active-platform" href="https://streamhope.cc.cd/vidyagram/"
        target="_blank" rel="noopener noreferrer"
        data-name="vidyagram">
       <div class="platform-logo">
@@ -896,7 +1003,7 @@ footer p{
     </a>
 
     <!-- SELECTION WAY -->
-    <a class="platform" href="https://streamhope.cc.cd/sw/"
+    <a class="platform active-platform" href="https://streamhope.cc.cd/sw/"
        target="_blank" rel="noopener noreferrer"
        data-name="selection way">
       <div class="platform-logo">
@@ -909,7 +1016,7 @@ footer p{
     </a>
 
     <!-- VIBRANT ACADEMY -->
-    <a class="platform" href="https://streamhope.cc.cd/Vibrant/"
+    <a class="platform active-platform" href="https://streamhope.cc.cd/Vibrant/"
        target="_blank" rel="noopener noreferrer"
        data-name="vibrant academy">
       <div class="platform-logo">
@@ -922,7 +1029,7 @@ footer p{
     </a>
 
     <!-- PINNACLE -->
-    <a class="platform" href="https://streamhope.cc.cd/pinnacle/"
+    <a class="platform active-platform" href="https://streamhope.cc.cd/pinnacle/"
        target="_blank" rel="noopener noreferrer"
        data-name="pinnacle">
       <div class="platform-logo">
@@ -932,17 +1039,8 @@ footer p{
       <span class="explore">EXPLORE ↗</span>
     </a>
 
-    <!-- MASTER SAHAB -->
-    <a class="platform" href="#" data-name="master sahab">
-      <div class="platform-logo">
-        <span class="initial">MS</span>
-      </div>
-      <h3>Master Sahab</h3>
-      <span class="explore">EXPLORE ↗</span>
-    </a>
-
     <!-- EXAMPUR -->
-    <a class="platform" href="https://streamhope.cc.cd/exampur/"
+    <a class="platform active-platform" href="https://streamhope.cc.cd/exampur/"
        target="_blank" rel="noopener noreferrer"
        data-name="exampur">
       <div class="platform-logo">
@@ -954,19 +1052,8 @@ footer p{
       <span class="explore">EXPLORE ↗</span>
     </a>
 
-    <!-- MISSION JEET -->
-    <a class="platform" href="#" data-name="mission jeet">
-      <div class="platform-logo">
-        <img src="mj.png" alt="Mission Jeet"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-        <span class="initial" style="display:none">MJ</span>
-      </div>
-      <h3>Mission Jeet</h3>
-      <span class="explore">EXPLORE ↗</span>
-    </a>
-
     <!-- FUTUREKUL -->
-    <a class="platform"
+    <a class="platform active-platform"
        href="https://study-orbit-futurekul-dp36lmvrpwor.edgeone.dev/"
        target="_blank" rel="noopener noreferrer"
        data-name="futurekul">
@@ -978,6 +1065,69 @@ footer p{
       <h3>Futurekul</h3>
       <span class="explore">EXPLORE ↗</span>
     </a>
+
+  </div>
+
+  <!-- COMING SOON PLATFORMS -->
+  <div class="coming-soon-section" id="comingSoonSection">
+
+    <div class="coming-soon-header">
+      <h3 class="coming-soon-title">Coming Soon</h3>
+      <span class="upcoming-badge"><span id="upcomingCount">3</span> UPCOMING</span>
+    </div>
+
+    <div class="platform-grid" id="comingSoonGrid">
+
+      <!-- PHYSICS WALLAH -->
+      <div class="platform coming-soon-card" data-name="physics wallah pw">
+        <span class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <div class="platform-logo">
+          <img src="pw.png" alt="Physics Wallah"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="initial" style="display:none">PW</span>
+        </div>
+        <h3>Physics Wallah</h3>
+        <span class="coming-soon-status">COMING SOON</span>
+      </div>
+
+      <!-- MASTER SAHAB -->
+      <div class="platform coming-soon-card" data-name="master sahab">
+        <span class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <div class="platform-logo">
+          <span class="initial">MS</span>
+        </div>
+        <h3>Master Sahab</h3>
+        <span class="coming-soon-status">COMING SOON</span>
+      </div>
+
+      <!-- MISSION JEET -->
+      <div class="platform coming-soon-card" data-name="mission jeet">
+        <span class="lock-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </span>
+        <div class="platform-logo">
+          <img src="mj.png" alt="Mission Jeet"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="initial" style="display:none">MJ</span>
+        </div>
+        <h3>Mission Jeet</h3>
+        <span class="coming-soon-status">COMING SOON</span>
+      </div>
+
+    </div>
 
   </div>
 
@@ -1011,37 +1161,52 @@ footer p{
 <button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
 
 <script>
-/* PLATFORM SEARCH */
+/* PLATFORM SEARCH (ACTIVE + COMING SOON) */
 
 const searchInput = document.getElementById("platformSearch");
-const platformCards = document.querySelectorAll(".platform");
+const activeCards = document.querySelectorAll(".active-platform");
+const comingSoonCards = document.querySelectorAll(".coming-soon-card");
+const comingSoonSection = document.getElementById("comingSoonSection");
 const noResults = document.getElementById("noResults");
 const platformCount = document.getElementById("platformCount");
+const upcomingCount = document.getElementById("upcomingCount");
 
 searchInput.addEventListener("input", function(){
 
   const searchValue = this.value.toLowerCase().trim();
-  let visibleCount = 0;
+  let visibleActive = 0;
+  let visibleUpcoming = 0;
 
-  platformCards.forEach(card => {
-
+  activeCards.forEach(card => {
     const platformName = card.dataset.name.toLowerCase();
     const heading = card.querySelector("h3").textContent.toLowerCase();
-
     const matches =
       platformName.includes(searchValue) ||
       heading.includes(searchValue);
 
     card.style.display = matches ? "flex" : "none";
-
-    if(matches) visibleCount++;
-
+    if(matches) visibleActive++;
   });
 
-  noResults.style.display =
-    visibleCount === 0 ? "block" : "none";
+  comingSoonCards.forEach(card => {
+    const platformName = card.dataset.name.toLowerCase();
+    const heading = card.querySelector("h3").textContent.toLowerCase();
+    const matches =
+      platformName.includes(searchValue) ||
+      heading.includes(searchValue);
 
-  platformCount.textContent = visibleCount;
+    card.style.display = matches ? "flex" : "none";
+    if(matches) visibleUpcoming++;
+  });
+
+  platformCount.textContent = visibleActive;
+  upcomingCount.textContent = visibleUpcoming;
+
+  comingSoonSection.style.display =
+    visibleUpcoming === 0 ? "none" : "block";
+
+  noResults.style.display =
+    (visibleActive === 0 && visibleUpcoming === 0) ? "block" : "none";
 
 });
 
@@ -1050,19 +1215,15 @@ searchInput.addEventListener("input", function(){
 const topBtn = document.getElementById("topBtn");
 
 window.addEventListener("scroll", function(){
-
   topBtn.style.display =
     window.scrollY > 350 ? "block" : "none";
-
 });
 
 topBtn.addEventListener("click", function(){
-
   window.scrollTo({
     top:0,
     behavior:"smooth"
   });
-
 });
 
 /* FOOTER YEAR */
@@ -1070,20 +1231,13 @@ topBtn.addEventListener("click", function(){
 document.getElementById("year").textContent =
   new Date().getFullYear();
 
-/* LINKS NOT YET ADDED */
+/* COMING SOON ALERT */
 
-document.querySelectorAll('.platform[href="#"]').forEach(card => {
-
-  card.addEventListener("click", function(event){
-
-    event.preventDefault();
-
+comingSoonCards.forEach(card => {
+  card.addEventListener("click", function(){
     const name = this.querySelector("h3").textContent;
-
-    alert(name + " link will be available soon!");
-
+    alert(name + " is coming soon!");
   });
-
 });
 </script>
 
