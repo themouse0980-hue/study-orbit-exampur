@@ -124,6 +124,40 @@
     .batch-foot { margin-top: 12px; padding: 9px 12px; border-radius: 12px; color: #c8b5aa; background: rgba(255,255,255,.035); font-size: .7rem; }
     .live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--green); }
 
+    .universe-panel {
+      max-width: 850px; margin-top: 38px; padding: 24px;
+      border: 1px solid #523526; border-radius: 26px; position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 90% 0,rgba(255,126,55,.16),transparent 36%),
+                  linear-gradient(145deg,rgba(37,24,19,.98),rgba(19,14,12,.98));
+      box-shadow: 0 22px 65px rgba(0,0,0,.32);
+    }
+    .universe-panel:after { content:""; position:absolute; width:240px; height:240px; right:-100px; bottom:-145px; border:1px solid rgba(255,157,88,.13); border-radius:50%; box-shadow:0 0 0 22px rgba(255,157,88,.025),0 0 0 48px rgba(255,157,88,.02); pointer-events:none; }
+    .universe-head { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:22px; position:relative; z-index:1; }
+    .universe-kicker { color:#ffb77f; font-size:.63rem; font-weight:900; letter-spacing:1.8px; }
+    .universe-head h2 { margin:8px 0 5px; font:700 clamp(1.45rem,4vw,2rem) 'Space Grotesk',sans-serif; letter-spacing:-1px; }
+    .universe-head h2 span { color:var(--orange); }
+    .universe-head p { margin:0; color:var(--muted); font-size:.78rem; max-width:440px; }
+    .orbit-art { width:105px; height:105px; flex:0 0 105px; position:relative; display:grid; place-items:center; }
+    .orbit { position:absolute; border:1px solid rgba(255,164,102,.48); border-radius:50%; transform:rotate(-28deg); }
+    .orbit-one { width:98px; height:48px; }
+    .orbit-two { width:72px; height:100px; transform:rotate(42deg); border-color:rgba(255,164,102,.25); }
+    .orbit-core { width:42px; height:42px; display:grid; place-items:center; border-radius:50%; color:#24140c; font:800 1.2rem 'Space Grotesk',sans-serif; background:linear-gradient(135deg,#ffd09b,#ff812c); box-shadow:0 0 28px rgba(255,138,50,.35); }
+    .orbit-dot { position:absolute; right:7px; top:20px; width:8px; height:8px; border-radius:50%; background:#ffbd7b; box-shadow:0 0 12px #ff9a4d; }
+    .universe-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; position:relative; z-index:1; }
+    .universe-card { min-height:136px; padding:16px 14px; border:1px solid #493329; border-radius:18px; background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); display:flex; flex-direction:column; align-items:flex-start; gap:15px; transition:.22s ease; }
+    .universe-card:hover { transform:translateY(-4px); border-color:#a45f35; background:linear-gradient(145deg,rgba(255,138,50,.12),rgba(255,255,255,.02)); }
+    .universe-card-icon { width:39px; height:39px; display:grid; place-items:center; border-radius:12px; color:#ffb36f; background:rgba(255,138,50,.13); font-size:1.15rem; }
+    .universe-card-icon.purple { color:#c3a2ff; background:rgba(161,117,255,.13); }
+    .universe-card-icon.green { color:#68e2bb; background:rgba(37,212,154,.12); }
+    .universe-card-copy { display:flex; flex-direction:column; gap:4px; padding-right:15px; }
+    .universe-card-copy b { font:600 .84rem 'Space Grotesk',sans-serif; }
+    .universe-card-copy small { color:var(--muted); font-size:.66rem; line-height:1.5; }
+    .universe-arrow { position:absolute; margin-top:0; align-self:flex-end; color:#ffad70; font-size:1rem; }
+    .universe-foot { display:flex; align-items:center; gap:7px; margin-top:15px; padding:12px 13px; border-radius:13px; color:#c8b5aa; background:rgba(255,255,255,.035); font-size:.69rem; position:relative; z-index:1; }
+    .universe-foot b { color:#fff0e6; }
+    .universe-foot-mark { margin-left:auto; color:#a88976; font-size:.56rem; letter-spacing:1px; white-space:nowrap; }
+    .resource-anchor { scroll-margin-top:90px; }
+
     .section { padding: 64px 0; }
     .section-heading { text-align: center; max-width: 620px; margin: 0 auto 26px; }
     .section-heading h2 { margin: 12px 0 7px; font: 700 clamp(1.8rem,4vw,2.6rem) 'Space Grotesk',sans-serif; letter-spacing: -1px; }
@@ -197,6 +231,15 @@
       h1 { letter-spacing:-2px; }
       .hero-copy { font-size:.88rem; }
       .batch-panel { margin-top:32px; padding:16px 13px; border-radius:20px; }
+      .universe-panel { margin-top:30px; padding:18px 14px; border-radius:21px; }
+      .universe-head { gap:8px; }
+      .orbit-art { width:76px; height:76px; flex-basis:76px; transform:scale(.78); margin-right:-8px; }
+      .universe-cards { grid-template-columns:1fr; gap:8px; }
+      .universe-card { min-height:78px; flex-direction:row; align-items:center; gap:12px; padding:12px; }
+      .universe-card-copy { flex:1; }
+      .universe-arrow { position:static; margin-left:auto; align-self:center; }
+      .universe-foot { align-items:flex-start; line-height:1.5; }
+      .universe-foot-mark { display:none; }
       .section { padding:48px 0; }
       .platform-grid,.coming-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
       .platform-card { min-height:132px; border-radius:17px; }
@@ -249,16 +292,37 @@
           <span><b style="color:#fff">7,000+</b> students learning and growing</span>
         </div>
 
-        <div class="batch-panel">
-          <span class="batch-ribbon">⚡ NEW BATCH UPDATES</span>
-          <div class="batch-head"><h3>Available Batches</h3><span class="free-pill">STUDY SMART</span></div>
-          <div class="batch-list">
-            <div class="batch"><span class="batch-icon">▦</span><div class="batch-info"><b>JEE Maths — Complete</b><small>Concepts • Practice • Revision</small></div><span class="free-tag">OPEN</span></div>
-            <div class="batch"><span class="batch-icon">◎</span><div class="batch-info"><b>NEET Physics — Foundation</b><small>Lessons • Notes • Practice</small></div><span class="free-tag">OPEN</span></div>
-            <div class="batch"><span class="batch-icon">⚗</span><div class="batch-info"><b>Chemistry Master Class</b><small>Build concepts step by step</small></div><span class="free-tag">OPEN</span></div>
+        <section class="universe-panel" aria-label="Explore NEXTHOPE">
+          <div class="universe-head">
+            <div>
+              <span class="universe-kicker">✦ YOUR LEARNING SPACE</span>
+              <h2>Explore the <span>Universe.</span></h2>
+              <p>Everything you need for your next learning move, all in one place.</p>
+            </div>
+            <div class="orbit-art" aria-hidden="true">
+              <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+              <span class="orbit-core">N</span><i class="orbit-dot"></i>
+            </div>
           </div>
-          <div class="batch-foot"><span class="live-dot"></span>Keep checking for new learning updates</div>
-        </div>
+          <div class="universe-cards">
+            <a class="universe-card" href="#platforms">
+              <span class="universe-card-icon">⌘</span>
+              <span class="universe-card-copy"><b>Explore Platforms</b><small>Discover trusted learning destinations</small></span>
+              <span class="universe-arrow">↗</span>
+            </a>
+            <a class="universe-card" href="#resources" onclick="event.preventDefault(); document.getElementById('resources').scrollIntoView({behavior:'smooth'});">
+              <span class="universe-card-icon purple">▤</span>
+              <span class="universe-card-copy"><b>Study Resources</b><small>Notes, practice and useful materials</small></span>
+              <span class="universe-arrow">↗</span>
+            </a>
+            <a class="universe-card" href="#updates">
+              <span class="universe-card-icon green">✧</span>
+              <span class="universe-card-copy"><b>Latest Updates</b><small>What's new in your learning hub</small></span>
+              <span class="universe-arrow">↗</span>
+            </a>
+          </div>
+          <div class="universe-foot"><span class="live-dot"></span><span><b>One hub.</b> More possibilities. Your next chapter starts here.</span><span class="universe-foot-mark">NEXTHOPE / 01</span></div>
+        </section>
       </div>
     </section>
 
@@ -314,7 +378,7 @@
       </div>
     </section>
 
-    <section class="section" style="padding-top:8px">
+    <section class="section resource-anchor" id="resources" style="padding-top:8px">
       <div class="wrap">
         <div class="section-heading">
           <span class="eyebrow">✦ &nbsp; Why NEXTHOPE</span>
@@ -329,7 +393,7 @@
       </div>
     </section>
 
-    <section class="wrap join-panel">
+    <section class="wrap join-panel" id="updates">
       <h2>Ready for your <span style="color:var(--orange)">next step?</span></h2>
       <p>Join the NEXTHOPE community and stay updated with learning announcements.</p>
       <a class="primary-btn" href="https://t.me/" target="_blank" rel="noopener">➤ &nbsp; Join Telegram</a>
